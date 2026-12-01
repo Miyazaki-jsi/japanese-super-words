@@ -11,6 +11,16 @@ export type Announcement = {
 /** Newest first. Add new entries at the top. */
 export const announcements: Announcement[] = [
   {
+    id: '2026-12-02-quiz-fixes',
+    date: '2026-12-02',
+    titleEn: 'Quiz fixes: furigana, fill-in-the-blank, audio',
+    titleJa: 'クイズ修正：ふりがな・穴埋め問題・音声',
+    bodyEn:
+      'Furigana alignment is fixed (e.g. お会計、別々). Fill-in-the-blank questions now read naturally (頭が痛いです / よろしくお願いします / レシートは不要です), and the rainy-day blank “傘を ____ もらえますか” now accepts 貸して. Hotel and Coin Locker “空いている” audio was regenerated.',
+    bodyJa:
+      'ふりがなの位置ずれを直しました（お会計・別々など）。穴埋め問題の文を自然な日本語に修正（頭が痛いです／よろしくお願いします／レシートは不要です）。雨の日の「傘を ____ もらえますか」は正解を「貸して」に。ホテル・コインロッカーの「空いている」音声も作り直しました。',
+  },
+  {
     id: '2026-08-10-payment-methods',
     date: '2026-08-10',
     titleEn: 'Payment note: no PayPal',

@@ -614,7 +614,7 @@ export const sampleWords: WordCard[] = [
   { id: 'rain13', japanese: 'ぽつぽつ', reading: 'ぽつぽつ', romaji: 'Potsupotsu', english: 'Drop by drop / sporadically', situation: 'rainy_day' },
   // --- Phrases ---
   { id: 'rain14', japanese: '雨が降りそうです。', reading: 'あめがふりそうです。', romaji: 'Ame ga furisō desu.', english: 'It looks like it is going to rain.', situation: 'rainy_day' },
-  { id: 'rain15', japanese: '傘を貸してもらえますか？', reading: 'かさをかしてもらえますか？', romaji: 'Kasa o kashite moraemasu ka?', english: 'Can I borrow an umbrella?', situation: 'rainy_day' },
+  { id: 'rain15', japanese: '傘を貸してもらえますか？', reading: 'かさをかしてもらえますか？', romaji: 'Kasa o kashite moraemasu ka?', english: 'Could you lend me an umbrella?', situation: 'rainy_day' },
   { id: 'rain16', japanese: '雨が止むまで待ちましょう。', reading: 'あめがやむまでまちましょう。', romaji: 'Ame ga yamu made machimashō.', english: "Let's wait until the rain stops.", situation: 'rainy_day' },
   { id: 'rain17', japanese: '靴が濡れてしまいました。', reading: 'くつがぬれてしまいました。', romaji: 'Kutsu ga nurete shimaimashita.', english: 'My shoes got wet.', situation: 'rainy_day' },
   { id: 'rain18', japanese: '今日は雨ですね。', reading: 'きょうはあめですね。', romaji: 'Kyō wa ame desu ne.', english: "It's raining today, isn't it?", situation: 'rainy_day' },

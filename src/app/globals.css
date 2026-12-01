@@ -465,6 +465,7 @@ button:not(:disabled):not(.no-press):active,
 .super-test-ruby,
 .ruby-text {
   ruby-align: center;
+  ruby-position: over;
 }
 
 .super-test-ruby rt,
@@ -472,7 +473,14 @@ button:not(:disabled):not(.no-press):active,
   font-size: 0.38em;
   font-weight: 500;
   color: #94a3b8;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* Leave room for furigana; avoid mid-phrase wraps that float ruby between lines */
+.super-test-phrase {
+  line-height: 1.85;
+  overflow-wrap: anywhere;
 }
 
 .roleplay-ruby rt {

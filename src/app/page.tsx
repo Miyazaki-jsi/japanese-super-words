@@ -293,7 +293,8 @@ function toHiraganaStr(str: string): string {
 }
 
 function isKanji(char: string): boolean {
-  return /[\u4E00-\u9FFF\u3400-\u4DBF]/.test(char);
+  // Include 々 (iteration mark) so compounds like 別々 stay one ruby group.
+  return /[\u4E00-\u9FFF\u3400-\u4DBF\u3005]/.test(char);
 }
 
 function isKanaChar(char: string): boolean {
@@ -324,9 +325,14 @@ function suffixMatchesAt(
       j++;
       r++;
     } else if (!isKanaChar(jChars[j])) {
+      // Punctuation in japanese must sync with reading. If reading still has
+      // kana here, this candidate took too little reading for the prior kanji
+      // (e.g. 会計→「か」 only, leaving 「いけい、…」 before 「、」).
       if (r < rChars.length && rChars[r] === jChars[j]) {
         j++;
         r++;
+      } else if (r < rChars.length && isKanaChar(rChars[r])) {
+        return false;
       } else {
         j++;
       }
@@ -3507,12 +3513,26 @@ export default function Home() {
                     )}
 
                     {currentTestQuestion.kind === 'grammar' ? (
-                      <h3 className="text-2xl font-black text-slate-900 tracking-tight leading-relaxed">
-                        {currentTestQuestion.sentenceBefore}
+                      <h3 className="super-test-phrase text-2xl font-black text-slate-900 tracking-tight">
+                        {currentTestQuestion.readingBefore ? (
+                          <RubyText
+                            japanese={currentTestQuestion.sentenceBefore ?? ''}
+                            reading={currentTestQuestion.readingBefore}
+                          />
+                        ) : (
+                          currentTestQuestion.sentenceBefore
+                        )}
                         <span className="inline-block mx-1 px-3 py-0.5 border-b-4 border-indigo-400 text-indigo-600">
                           ＿＿
                         </span>
-                        {currentTestQuestion.sentenceAfter}
+                        {currentTestQuestion.readingAfter ? (
+                          <RubyText
+                            japanese={currentTestQuestion.sentenceAfter ?? ''}
+                            reading={currentTestQuestion.readingAfter}
+                          />
+                        ) : (
+                          currentTestQuestion.sentenceAfter
+                        )}
                       </h3>
                     ) : currentTestQuestion.kind === 'listening' ? (
                       <div className="space-y-3">
@@ -3535,7 +3555,7 @@ export default function Home() {
                       </h3>
                     ) : currentTestQuestion.card ? (
                       <>
-                        <h3 className="text-3xl font-black text-slate-900 tracking-tight leading-relaxed">
+                        <h3 className="super-test-phrase text-3xl font-black text-slate-900 tracking-tight">
                           <RubyText
                             japanese={currentTestQuestion.card.japanese}
                             reading={currentTestQuestion.card.reading}

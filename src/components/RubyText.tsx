@@ -13,7 +13,8 @@ function toHiraganaStr(str: string): string {
 }
 
 function isKanji(char: string): boolean {
-  return /[\u4E00-\u9FFF\u3400-\u4DBF]/.test(char);
+  // Include 々 (iteration mark) so compounds like 別々 stay one ruby group.
+  return /[\u4E00-\u9FFF\u3400-\u4DBF\u3005]/.test(char);
 }
 
 function isKanaChar(char: string): boolean {
@@ -21,7 +22,8 @@ function isKanaChar(char: string): boolean {
 }
 
 function isDigitOrNumberPunct(char: string): boolean {
-  return /[0-9０-９.,，、]/.test(char);
+  // Western/fullwidth commas for numbers only — not ideographic 「、」 (reading punct).
+  return /[0-9０-９.,，]/.test(char);
 }
 
 function suffixMatchesAt(
@@ -48,9 +50,14 @@ function suffixMatchesAt(
       j++;
       r++;
     } else if (!isKanaChar(jChars[j])) {
+      // Punctuation in japanese must sync with reading. If reading still has
+      // kana here, this candidate took too little reading for the prior kanji
+      // (e.g. 会計→「か」 only, leaving 「いけい、…」 before 「、」).
       if (r < rChars.length && rChars[r] === jChars[j]) {
         j++;
         r++;
+      } else if (r < rChars.length && isKanaChar(rChars[r])) {
+        return false;
       } else {
         j++;
       }

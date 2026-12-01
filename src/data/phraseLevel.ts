@@ -60,6 +60,8 @@ export type PhraseCheckQuestion = {
   grammarId?: string;
   sentenceBefore?: string;
   sentenceAfter?: string;
+  readingBefore?: string;
+  readingAfter?: string;
   choices: string[];
   correctIndex: number;
 };
@@ -148,6 +150,8 @@ function buildGrammarQuestions(
       situationId: question.situation,
       sentenceBefore: question.sentenceBefore,
       sentenceAfter: question.sentenceAfter,
+      readingBefore: question.readingBefore,
+      readingAfter: question.readingAfter,
       choices,
       correctIndex: choices.indexOf(question.correct),
     };

@@ -10,6 +10,9 @@ const VOICEVOX_READING_OVERRIDES: Record<string, string> = {
   // Suica is commonly read スイカ; all-hiragana すいか can sound odd / ambiguous
   s41: 'スイカにチャージしたいです。',
   a36: 'ICカード',
+  // あいている alone is ambiguous (開く vs 空く) and often gets odd pitch — use 空く
+  ht11: '空いている',
+  clk7: '空いている',
 };
 
 /** Cards that use japanese (not hiragana reading) + conversational を patch at synthesis time. */
